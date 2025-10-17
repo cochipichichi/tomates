@@ -1,0 +1,70 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧪 Quiz — Tomates Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module">
+    import { GAS_WEB_APP_URL, PROYECTO } from './js/config.js';
+    const formSubmit = async (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const row = [new Date().toISOString(), 'QUIZ', data.nombre||'', data.etapa, data.riego, data.dosis, data.observaciones||''];
+      // descarga CSV local
+      const csv = "fecha,tipo,nombre,etapa,riego,dosis,observaciones\n"+row.join(",")+"\n";
+      const blob = new Blob([csv], {type:"text/csv"});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "quiz_tomates.csv"; a.click();
+      // envío opcional a GAS
+      if(GAS_WEB_APP_URL){
+        try{
+          await fetch(GAS_WEB_APP_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({proyecto:PROYECTO, tipo:'QUIZ', data})});
+          alert("¡Respuesta guardada! (Se intentó enviar a Sheets si está configurado).");
+        }catch(_){ alert("Guardado local OK. Revisa tu Apps Script si quieres envío a Sheets."); }
+      }else{
+        alert("Guardado local OK. (Configura GAS_WEB_APP_URL en js/config.js si quieres envío a Sheets).");
+      }
+      e.target.reset();
+    };
+    window.addEventListener('DOMContentLoaded',()=>{
+      document.getElementById('quizForm').addEventListener('submit', formSubmit);
+    });
+  </script>
+</head>
+<body>
+  <div class="controls">
+    <button class="btn btn-habito" onclick="location.href='index.html'">🏠 Volver</button>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h3>🧪 Quiz rápido de cultivo</h3>
+      <form id="quizForm">
+        <label>Nombre (opcional):<br><input name="nombre" placeholder="Tu nombre"></label><br><br>
+        <label>Etapa:<br>
+          <select name="etapa" required>
+            <option>Plántula</option>
+            <option>Crecimiento</option>
+            <option>Floración</option>
+            <option>Fructificación</option>
+          </select>
+        </label><br><br>
+        <label>¿Cuántas horas de sol directo recibe hoy tu planta?<br>
+          <input name="sol" type="number" min="0" max="12" placeholder="ej. 6">
+        </label><br><br>
+        <label>¿Riegas antes con agua limpia y luego fertilizas?<br>
+          <select name="riego">
+            <option>Sí</option>
+            <option>No</option>
+          </select>
+        </label><br><br>
+        <label>¿Qué dosis usarías si tienes 8 L de agua en Floración?<br>
+          <input name="dosis" placeholder="ej. 10 g (1 cdta x 2)">
+        </label><br><br>
+        <label>Observaciones:<br><textarea name="observaciones" rows="3" placeholder="Anota algo que quieras recordar hoy"></textarea></label><br><br>
+        <button class="btn btn-quiz" type="submit">Enviar 🧪</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

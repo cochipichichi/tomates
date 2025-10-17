@@ -1,0 +1,9 @@
+{
+  "name": "Tomates Pro — Guía & Dashboard",
+  "short_name": "TomatesPro",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b132b",
+  "theme_color": "#5bc0be",
+  "icons": []
+}

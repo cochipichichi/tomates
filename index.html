@@ -1,0 +1,78 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🍅 Tomates Pro — Guía & Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#5bc0be">
+</head>
+<body>
+  <div class="controls">
+    <button class="btn btn-3d" onclick="location.href='viewer3d.html'">👁️ Ver en 3D</button>
+    <button class="btn btn-ar" onclick="location.href='viewerAR.html'">📱 Ver en AR</button>
+    <button class="btn btn-vr" onclick="location.href='viewerVR.html'">🥽 VR</button>
+    <button class="btn btn-registro" onclick="descargaCSV()">✅ Registro (.csv)</button>
+    <button class="btn btn-quiz" onclick="irQuiz()">🧪 Quiz</button>
+    <button class="btn btn-ticket" onclick="irTicket()">🎟️ Ticket</button>
+  </div>
+  <div class="container">
+    <div class="header">
+      <span class="badge">Proyecto</span>
+      <div class="title">Tomates Pro — Guía & Dashboard</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>📋 Guía de aplicación por etapas</h3>
+        <table class="table">
+          <thead><tr><th>Etapa</th><th>Dosis</th><th>Frecuencia</th><th>Tips</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="small note">Los metales pesados informados por el fabricante están muy por debajo de límites usuales; usa dosis moderadas y suspende 2–3 semanas antes de cosecha.</p>
+      </div>
+
+      <div class="card">
+        <h3>🧮 Calculadora de dosis</h3>
+        <label>Litros de agua: <input id="litros" type="number" min="1" value="4" oninput="calcDosis()" style="width:90px"></label><br><br>
+        <label>Etapa:
+          <select id="etapa" onchange="calcDosis()">
+            <option value="plantula">🌱 Plántula</option>
+            <option value="crecimiento">🌿 Crecimiento</option>
+            <option value="floracion">🌸 Floración</option>
+            <option value="fructificacion">🍅 Fructificación</option>
+          </select>
+        </label>
+        <p id="resultado" class="kpi"><span class="dot"></span><span></span></p>
+        <div class="note small">Tip: riega con un poco de agua limpia antes de aplicar la solución fertilizante.</div>
+      </div>
+
+      <div class="card">
+        <h3>🗓️ Calendario recomendado</h3>
+        <ul class="small">
+          <li>Plántula: cada 10–14 días fertilización suave.</li>
+          <li>Crecimiento: cada 10 días.</li>
+          <li>Floración: cada 7–10 días.</li>
+          <li>Fructificación: cada 10 días, suspender 2–3 semanas antes de cosecha.</li>
+        </ul>
+        <p class="small">Descarga el registro CSV para anotaciones rápidas: fecha, acción, etapa, detalle.</p>
+      </div>
+
+      <div class="card">
+        <h3>🧰 Recursos</h3>
+        <ul class="small">
+          <li>Modelos 3D: coloca tu `.glb` en <code>assets/models/tomato.glb</code>.</li>
+          <li>Compatible con <strong>GitHub Pages</strong> y uso offline.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <p>Proyecto de cultivo — Hecho con amor por Pancho para Belén 💜 | PWA offline</p>
+    </footer>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

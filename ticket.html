@@ -1,0 +1,46 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎟️ Ticket de salida — Tomates Pro</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module">
+    import { GAS_WEB_APP_URL, PROYECTO } from './js/config.js';
+    const onSubmit = async (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const row = [new Date().toISOString(), 'TICKET', data.nombre||'', data.aprendizaje, data.tarea, data.dudas||''];
+      const csv = "fecha,tipo,nombre,aprendizaje,tarea,dudas\n"+row.join(",")+"\n";
+      const blob = new Blob([csv], {type:"text/csv"});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "ticket_tomates.csv"; a.click();
+      if(GAS_WEB_APP_URL){
+        try{ await fetch(GAS_WEB_APP_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({proyecto:PROYECTO, tipo:'TICKET', data})}); }catch(_){}
+      }
+      alert("¡Listo! Se descargó tu ticket. (Envío a Sheets opcional si está configurado).");
+      e.target.reset();
+    };
+    window.addEventListener('DOMContentLoaded',()=>{
+      document.getElementById('ticketForm').addEventListener('submit', onSubmit);
+    });
+  </script>
+</head>
+<body>
+  <div class="controls">
+    <button class="btn btn-habito" onclick="location.href='index.html'">🏠 Volver</button>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h3>🎟️ Ticket de salida</h3>
+      <form id="ticketForm">
+        <label>Nombre (opcional):<br><input name="nombre" placeholder="Tu nombre"></label><br><br>
+        <label>1 cosa que aprendiste hoy:<br><textarea name="aprendizaje" rows="2" required></textarea></label><br><br>
+        <label>1 tarea que harás en tu cultivo:<br><textarea name="tarea" rows="2" required></textarea></label><br><br>
+        <label>¿Alguna duda?<br><textarea name="dudas" rows="2"></textarea></label><br><br>
+        <button class="btn btn-ticket" type="submit">Guardar 🎟️</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

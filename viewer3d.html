@@ -1,0 +1,34 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>👁️ Vista 3D — Tomates</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <div class="controls">
+    <button class="btn btn-habito" onclick="location.href='index.html'">🏠 Volver</button>
+    <button class="btn btn-ar" onclick="location.href='viewerAR.html'">📱 AR</button>
+    <button class="btn btn-vr" onclick="location.href='viewerVR.html'">🥽 VR</button>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h3>👁️ Vista 3D interactiva</h3>
+      <p class="small">Reemplaza el archivo <code>assets/models/tomato.glb</code> con tu modelo. Si no existe, este visor mostrará un mensaje.</p>
+      <model-viewer id="mv" style="width:100%;height:70vh;background:#0f1b3a;border-radius:16px"
+        src="assets/models/tomato.glb" camera-controls autoplay exposure="0.9" shadow-intensity="1">
+      </model-viewer>
+      <div id="mvNotice" class="small note" style="margin-top:8px; display:none">No se encontró <code>assets/models/tomato.glb</code>. Colócalo para habilitar 3D/AR.</div>
+    </div>
+  </div>
+  <script>
+    fetch('assets/models/tomato.glb',{method:'HEAD'}).then(()=>{}).catch(()=>{
+      document.getElementById('mv').style.display='none';
+      document.getElementById('mvNotice').style.display='block';
+    });
+  </script>
+</body>
+</html>

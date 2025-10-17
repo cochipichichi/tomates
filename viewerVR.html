@@ -1,0 +1,39 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🥽 VR — Tomates</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+  <div class="controls">
+    <button class="btn btn-habito" onclick="location.href='index.html'">🏠 Volver</button>
+    <button class="btn btn-3d" onclick="location.href='viewer3d.html'">👁️ 3D</button>
+    <button class="btn btn-ar" onclick="location.href='viewerAR.html'">📱 AR</button>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h3>🥽 Realidad Virtual (A‑Frame)</h3>
+      <p class="small">Placeholder: escena simple. Cuando tengas tu <code>.glb</code>, puedes montarlo como entidad GLTF.</p>
+      <div style="height:70vh;border-radius:16px;overflow:hidden">
+        <a-scene background="color: #0f1b3a">
+          <a-entity position="0 1.6 0">
+            <a-camera wasd-controls-enabled="true" look-controls="true"></a-camera>
+          </a-entity>
+          <a-entity light="type:ambient;intensity:0.6"></a-entity>
+          <a-entity light="type:directional;intensity:0.8" position="1 3 2"></a-entity>
+          <!-- Placeholder: una maceta/caja
+               Para usar tu modelo: <a-entity gltf-model='url(assets/models/tomato.glb)' position='0 1 -2' scale='1 1 1'></a-entity> -->
+          <a-cylinder position="0 0 -2" radius="0.6" height="0.4" color="#5bc0be"></a-cylinder>
+          <a-box position="0 0.7 -2" depth="0.4" height="0.8" width="0.4" color="#f7b801"></a-box>
+          <a-text value="Tomate (placeholder)" position="-0.8 1.6 -1.5" color="#fff"></a-text>
+          <a-sky color="#0f1b3a"></a-sky>
+        </a-scene>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
